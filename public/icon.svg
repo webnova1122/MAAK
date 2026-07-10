@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="116" fill="#0E1312"/>
+  <!-- day-rhythm pulse rail -->
+  <path d="M72 256 L172 256 L196 256 L214 208 L238 306 L262 256 L286 256 L440 256"
+        fill="none" stroke="#E6A93C" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="256" r="16" fill="#E6A93C"/>
+  <circle cx="390" cy="256" r="16" fill="#F4F0E7"/>
+</svg>

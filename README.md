@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# maak — معك
 
-## Getting Started
+The accountability system. You commit. maak watches — passively — and makes
+breaking your word expensive.
 
-First, run the development server:
+maak does **not** plan your life. Commitments come from you (declared once,
+or a task due today), your calendar, and habits maak observed you already
+doing and you chose to recognize. The app's job: verify with evidence,
+understand context (a dentist appointment over your gym slot = displaced,
+not broken — and if you hit the gym at 8:35 PM it's KEPT, zero taps),
+confront you only on unexplained misses, and keep the permanent record.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # → http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+PWA — Add to Home Screen works on a phone.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## The model
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Commitment** — declared / calendar / learned / prayer. Timed blocks or
+  due-today tasks. Optional stakes: SAR pledge, partner notification,
+  escalating debt.
+- **Verification** — passive first: motion, geofence, stillness, meeting
+  bot. Manual tap only where sensors can't see. Solid = confirmed evidence,
+  dashed = inferred. Always.
+- **Displacement** — a miss with a visible reason (calendar + location
+  evidence) never breaks anything; the day window stays open.
+- **Confrontation** — an unexplained miss has three exits, all on the
+  record: excuse (logged verbatim), debt (escalating minutes owed), accept
+  (stake fires: pledge owed, partner drafted).
+- **The record** — every edit, excuse, debt, pledge, adoption is a ledger
+  entry. Discipline rank (Drifting → Holding → Steady → Committed → Iron)
+  computes from the trailing 28 days and is held down by open debts.
+- **The learner** — maak notices recurring behavior and proposes it as a
+  commitment. One tap adopts. It never adopts on its own.
 
-## Learn More
+## What's real vs simulated
 
-To learn more about Next.js, take a look at the following resources:
+All data flows through adapter interfaces (`src/lib/providers/types.ts`) —
+calendar, biometrics, signals, history each have one mock implementation
+today (a deterministic simulated life in Riyadh). Real sources slot in
+behind the same interfaces with zero UI changes. The engines (verification,
+displacement, patterns, rank) are real code — swap the data, keep the math.
+Prayer times are already real (`adhan`, Umm al-Qura). The sim-day scrubber
+(clock pill) exists only until real sources connect.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Persistence
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Default: this device (localStorage). Cloud: create a Supabase project, run
+`supabase/migrations/0001_state.sql`, enable anonymous sign-ins, set the
+two env vars from `.env.example`. Same interface, RLS on.
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npx vercel
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Claims boundary (copy law)
+
+- WhatsApp/DM content: impossible forever (E2EE) — notification metadata
+  only. iPhone usage: on-device only, permanent Apple restriction.
+- In-person attendance: inferred, never certain. Bot-covered calls and your
+  own taps are the only "confirmed".
+- "Near-zero input", never "zero input".
+- The maak watch: concept, phase two. Phase one is app + wearables you own.
+
+## Stack
+
+Next.js (App Router) · TypeScript · Tailwind v4 · framer-motion · zustand ·
+adhan · Supabase (dormant until env vars) · hand-rolled kit
+(`src/components/ui/kit.tsx`) on brand tokens (`src/app/globals.css`).
